@@ -2,10 +2,71 @@ import Link from 'next/link';
 import { services } from '@/data/services';
 import { industries } from '@/data/industries';
 import { caseStudies } from '@/data/caseStudies';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Results-Driven Home Service Marketing Agency | Acero Digital',
+  description: 'Running a home service business, but you are not getting enough leads? Let Acero Digital, a professional home service marketing agency, ensure quick leads.',
+  alternates: { canonical: '/' },
+};
+
+const faqs = [
+  {
+    q: 'What is a home service marketing agency, and how can it help my business?',
+    a: 'A home service marketing agency helps contractors and service-based businesses attract more customers, generate qualified leads, and grow their online presence. Acero Digital provides digital marketing solutions for home service businesses, including Google Ads, Local SEO, Google Local Services Ads (LSA), social media advertising, and website design to help businesses reach potential customers and increase service inquiries.',
+  },
+  {
+    q: 'How can I get more leads for my home service business?',
+    a: 'To get more leads for a home service business, you need a strong online presence and a targeted marketing strategy. Investing in Google Ads, Local SEO, Google LSA management, and conversion-focused website design can help attract customers actively searching for your services. Acero Digital helps home service professionals build marketing strategies focused on generating qualified leads and improving business growth.',
+  },
+  {
+    q: 'Why should I choose Acero Digital as my home service marketing agency?',
+    a: 'Choosing the right home service marketing agency can make a significant difference in your lead generation and business growth. Acero Digital focuses on digital marketing for home service companies, offering solutions such as paid advertising, local search optimization, website design, and social media advertising. These services help contractors improve online visibility, connect with local customers, and generate more business opportunities.',
+  },
+  {
+    q: 'How can Google Ads help contractors generate more customers?',
+    a: 'Google Ads for contractors helps home service businesses appear in sponsored search results when potential customers look for services such as plumbing, HVAC, roofing, or electrical repairs. With targeted keywords, location-based campaigns, compelling ad copy, and ongoing campaign optimization, contractors can reach high-intent customers and generate more calls, inquiries, and service bookings.',
+  },
+  {
+    q: 'What is Local SEO for home services, and why is it important?',
+    a: 'Local SEO for home services helps contractors improve their visibility in location-based Google searches and Google Maps results. It involves optimizing Google Business Profiles, local keywords, business listings, website content, and customer reviews. A well-planned local SEO strategy can help home service businesses attract nearby customers who are actively searching for their services.',
+  },
+  {
+    q: 'What is Google LSA management, and how does it benefit contractors?',
+    a: 'Google Local Services Ads (LSA) are designed to connect local service providers with customers searching for specific home services. LSA management includes profile optimization, service area targeting, budget management, lead monitoring, and ongoing performance improvements. Effective LSA management can help contractors increase local visibility and receive more relevant customer inquiries.',
+  },
+  {
+    q: 'Does Acero Digital offer website design services for home service businesses?',
+    a: 'Yes, Acero Digital offers home service web design solutions focused on creating professional, user-friendly, and conversion-oriented websites. A well-designed website helps contractors showcase their services, build customer trust, communicate their service areas, and encourage visitors to request quotes or schedule appointments. Website performance, mobile responsiveness, and clear calls to action are important elements of an effective home service website.',
+  },
+  {
+    q: 'Which industries does Acero Digital provide digital marketing services for?',
+    a: "Acero Digital focuses on digital marketing for various home service industries, including HVAC, plumbing, roofing, electrical, pest control, and landscaping businesses. Marketing strategies can be tailored to each industry's target audience, services, competition, and local market to help businesses improve search visibility and generate qualified leads.",
+  },
+  {
+    q: 'How can social media advertising help home service businesses grow?',
+    a: 'Social media advertising helps home service businesses reach potential customers through targeted campaigns on platforms such as Facebook and Instagram. Contractors can use social ads to promote their services, increase brand awareness, showcase completed projects, and generate inquiries. Combining social media advertising with Google Ads and Local SEO can help create a more comprehensive digital marketing strategy.',
+  },
+  {
+    q: 'Does Acero Digital provide digital marketing services in Dallas and Tarrant County, TX?',
+    a: 'Acero Digital targets home service businesses looking to grow their online presence in Dallas, Tarrant County, and surrounding Texas markets. Digital marketing strategies such as local SEO, Google Ads, Google LSA management, and website design can help contractors reach local audiences, improve online visibility, and attract customers searching for home services in their service areas.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
 
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       {/* Hero Section */}
       <section className="relative min-h-[90vh] flex items-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-navy via-primary to-primary-light" />
@@ -183,6 +244,27 @@ export default function HomePage() {
                 <h3 className="text-xl font-bold text-primary mb-3">{item.title}</h3>
                 <p className="text-sm text-slate-500 leading-relaxed">{item.desc}</p>
               </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-24 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-16">
+            <p className="text-accent text-xs font-bold uppercase tracking-widest mb-3">FAQs</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-primary">Frequently Asked Questions</h2>
+          </div>
+          <div className="space-y-4">
+            {faqs.map((f) => (
+              <details key={f.q} className="group bg-bg-light rounded-2xl border border-slate-200 open:border-accent/40 transition-colors">
+                <summary className="flex items-center justify-between gap-4 p-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-base md:text-lg font-bold text-primary">{f.q}</h3>
+                  <span className="material-symbols-outlined text-accent shrink-0 transition-transform group-open:rotate-45">add</span>
+                </summary>
+                <p className="px-6 pb-6 -mt-2 text-sm md:text-base text-slate-600 leading-relaxed">{f.a}</p>
+              </details>
             ))}
           </div>
         </div>

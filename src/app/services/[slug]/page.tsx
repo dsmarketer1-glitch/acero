@@ -37,7 +37,7 @@ const serviceImages: Record<string, { hero: string; section1: string; section2: 
     },
     'web-design': {
         hero: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=1200&q=80',
-        section1: 'https://images.unsplash.com/photo-1581291518633-83b4eef1d2f2?w=800&q=80',
+        section1: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80',
         section2: 'https://images.unsplash.com/photo-1559028012-481c04fa702d?w=800&q=80',
     },
     'google-lsa': {
@@ -47,7 +47,7 @@ const serviceImages: Record<string, { hero: string; section1: string; section2: 
     },
     'social-ads': {
         hero: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&q=80',
-        section1: 'https://images.unsplash.com/photo-1563986768609-322da13575f2?w=800&q=80',
+        section1: 'https://images.unsplash.com/photo-1611926653458-09294b3142bf?w=800&q=80',
         section2: 'https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=800&q=80',
     },
     'reputation-management': {

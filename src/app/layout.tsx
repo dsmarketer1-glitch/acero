@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.acerodigital.ai"),
   title: "ACERO Digital | #1 Home Service Marketing Agency",
   description: "The #1 Digital Marketing Agency for Home Service Professionals. Google Ads, Local SEO, Web Design, LSAs, Social Ads & Reputation Management for HVAC, Plumbing, Roofing & More.",
   keywords: "home service marketing, HVAC marketing, plumbing marketing, roofing marketing, contractor marketing agency",
